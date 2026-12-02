@@ -85,5 +85,7 @@ Al unirlos, cada motor quedó con su propio `toggle` hacia la salida (`dac~`), p
 ```text
 ├── index.html                     # Despliegue web con ficha técnica y video embebido
 ├── mi primer sintetizador.maxpat  # Código fuente del parche de Max/MSP (v9.1.5)
+├── proceso/                       # Parches anteriores: piano, batería y síntesis AM/FM
+├── docs/                          # Captura de la página del proyecto
 └── README.md                      # Documentación técnica y guía de interacción
 ```
