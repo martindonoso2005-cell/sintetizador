@@ -6,6 +6,25 @@
 
 ---
 
+## Objetivos
+- Construir un instrumento en **Max/MSP** que reúna varias técnicas de síntesis: tonal, FM, AM, percusión por ruido y samples.
+- Diseñar una interfaz gráfica clara en **Presentation Mode** con bangs, sliders, toggles y visualizadores.
+- Controlar el instrumento en tiempo real desde el teclado del computador.
+
+## Público y contexto de uso
+Estudiantes y personas que se inician en la síntesis de sonido y quieren **ver y escuchar** al mismo tiempo cómo cambia una onda al mover un control. Se usa en un computador con Max/MSP, con audífonos o parlantes, en clase o en una demostración.
+
+## Tecnologías e instalación
+- **Max/MSP 9** (Cycling '74). El parche se abrió y probó en la versión 9.1.5.
+- Objetos principales: `cycle~`, `mtof`, `line~`, `*~`, `noise~`, `biquad~`, `filtergraph~`, `sfplay~`, `scope~`, `spectroscope~`.
+
+**Para ejecutarlo:**
+1. Instala [Max](https://cycling74.com/downloads) (la versión de prueba basta para abrir y tocar el parche).
+2. Descarga este repositorio y abre `mi primer sintetizador.maxpat`.
+3. Pasa a **Presentation Mode** (Cmd/Ctrl + Alt + E), enciende el `toggle` del motor que quieras escuchar y activa el audio de Max (menú *Options → Audio Status* o el ícono de altavoz).
+
+---
+
 ## 1. Descripción Técnica del Sistema
 Instrumento multimodal de generación y procesamiento de señal de audio en tiempo real programado en el entorno visual **Max/MSP** (Cycling '74). El parche integra cuatro motores sonoros independientes gobernados desde una interfaz gráfica unificada en *Presentation Mode*:
 
@@ -44,8 +63,27 @@ La interfaz gráfica en modo presentación distribuye los controles requeridos p
 
 ---
 
+## Proceso e iteraciones
+El sintetizador final une tres parches que se hicieron antes por separado. Están en la carpeta [`proceso/`](proceso/) y se pueden abrir en Max:
+
+| Versión | Archivo | Qué se probó |
+|---|---|---|
+| 1 | [`proceso/1_piano_arcade.maxpat`](proceso/1_piano_arcade.maxpat) | Piano con `key` → `mtof` → `cycle~` y envolvente con `line~` |
+| 2 | [`proceso/2_bateria_arcade.maxpat`](proceso/2_bateria_arcade.maxpat) | Percusión con `noise~`, filtros y envolventes cortas |
+| 3 | [`proceso/3_sintesis_AM_y_FM.maxpat`](proceso/3_sintesis_AM_y_FM.maxpat) | Síntesis AM y FM con sliders y visualizadores |
+| Final | `mi primer sintetizador.maxpat` | Los tres motores y el reproductor de samples en una sola interfaz de presentación |
+
+Al unirlos, cada motor quedó con su propio `toggle` hacia la salida (`dac~`), para poder escucharlos por separado o juntos.
+
+![Página del proyecto con el video de demostración](docs/pagina.jpg)
+
+**Video de demostración:** [YouTube](https://www.youtube.com/watch?v=BHEd7KBmc1w) (también integrado en la [página del proyecto](https://martindonoso2005-cell.github.io/sintetizador/)).
+
+---
+
 ## 5. Estructura del Repositorio
 ```text
 ├── index.html                     # Despliegue web con ficha técnica y video embebido
 ├── mi primer sintetizador.maxpat  # Código fuente del parche de Max/MSP (v9.1.5)
 └── README.md                      # Documentación técnica y guía de interacción
+```
